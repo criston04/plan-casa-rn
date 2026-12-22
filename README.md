@@ -11,7 +11,7 @@ Es la versión en React Native de mi app Android nativa "Plan en casa" (Kotlin y
 | Estado | TanStack Query (datos), Zustand (sesión de entrenamiento) |
 | Datos | Firebase Authentication (anónima) y Firestore, o AsyncStorage sin conexión |
 | Pruebas | Jest (`jest-expo`) y React Native Testing Library |
-| CI | GitHub Actions: tipos, lint y pruebas en cada push |
+| Verificación | `npm run verify`: tipos, lint y pruebas (workflow de GitHub Actions incluido) |
 
 ## Pantallas
 
@@ -63,9 +63,12 @@ Sin `.env`, la app guarda todo en el dispositivo y Perfil lo indica.
 ## Pruebas
 
 ```bash
+npm run verify     # todo junto: tipos, lint y pruebas
 npm test           # Jest + React Native Testing Library
 npm run typecheck  # TypeScript
 npm run lint       # ESLint (configuración de Expo)
 ```
+
+El workflow `.github/workflows/ci.yml` ejecuta los mismos pasos en GitHub Actions.
 
 Hay pruebas del dominio (calorías, proyección, rutina, validación), del adaptador de AsyncStorage, del store de Zustand y de las pantallas. Las pantallas se renderizan con repositorios falsos: así se prueban el temporizador con timers falsos, los formularios y los errores de validación.
