@@ -1,6 +1,7 @@
 import { fireEvent, screen } from '@testing-library/react-native';
 
 import { dailyCalorieTarget } from '../../../domain/calories';
+import { formatInt } from '../../../domain/format';
 import type { Profile } from '../../../domain/types';
 import { createFakeRepositories } from '../../../test/fakeRepositories';
 import { renderWithProviders } from '../../../test/renderWithProviders';
@@ -21,14 +22,15 @@ describe('ComidaScreen', () => {
     await renderWithProviders(<ComidaScreen />, createFakeRepositories({ profile }));
     const target = dailyCalorieTarget(profile);
 
-    expect(await screen.findByText(`Te quedan ${target} kcal`)).toBeOnTheScreen();
+    expect(await screen.findByText(`Te quedan ${formatInt(target)} kcal`)).toBeOnTheScreen();
 
     await fireEvent.changeText(screen.getByLabelText('¿Qué comiste?'), 'Avena con plátano');
     await fireEvent.changeText(screen.getByLabelText('Calorías (kcal)'), '350');
     await fireEvent.press(screen.getByRole('button', { name: 'Agregar' }));
 
     expect(await screen.findByText('Avena con plátano · 350 kcal')).toBeOnTheScreen();
-    expect(screen.getByText(`Te quedan ${target - 350} kcal`)).toBeOnTheScreen();
+    expect(screen.getByText(`Te quedan ${formatInt(target - 350)} kcal`)).toBeOnTheScreen();
+    expect(screen.getByText('350')).toBeOnTheScreen();
   });
 
   it('muestra los errores de validación', async () => {

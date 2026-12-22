@@ -1,17 +1,13 @@
 import { Tabs } from 'expo-router/tabs';
 
+import { FloatingDock } from '../../ui/FloatingDock';
 import { colors } from '../../ui/theme';
 
 export default function TabsLayout() {
   return (
     <Tabs
-      screenOptions={{
-        tabBarActiveTintColor: colors.primary,
-        tabBarInactiveTintColor: colors.muted,
-        tabBarLabelStyle: { fontSize: 13 },
-        tabBarIconStyle: { display: 'none' },
-        headerTitleStyle: { color: colors.text },
-      }}
+      tabBar={(props) => <FloatingDock {...props} />}
+      screenOptions={{ headerShown: false, sceneStyle: { backgroundColor: colors.background } }}
     >
       <Tabs.Screen name="index" options={{ title: 'Hoy' }} />
       <Tabs.Screen name="peso" options={{ title: 'Peso' }} />

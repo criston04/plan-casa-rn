@@ -19,7 +19,8 @@ describe('PerfilScreen', () => {
 
     expect(await screen.findByText('Perfil guardado.')).toBeOnTheScreen();
     expect(await repositories.profile.get()).toMatchObject({ name: 'José', activity: 'moderado', goalWeightKg: 72 });
-    expect(screen.getByText(/Meta diaria: \d+ kcal/)).toBeOnTheScreen();
+    expect(screen.getByText('META DIARIA')).toBeOnTheScreen();
+    expect(screen.getByText('72 kg')).toBeOnTheScreen();
   });
 
   it('indica dónde se guardan los datos', async () => {

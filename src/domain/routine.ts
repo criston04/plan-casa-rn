@@ -59,3 +59,16 @@ export function routineForDate(date: Date): RoutineDay {
   const mondayBased = (date.getDay() + 6) % 7;
   return WEEKLY_ROUTINE[mondayBased] ?? REST_DAY;
 }
+
+/** Segundos de trabajo que se calculan por serie para estimar la duración. */
+const WORK_SECONDS_PER_SET = 40;
+
+export function totalSets(day: RoutineDay): number {
+  return day.exercises.reduce((sum, e) => sum + e.sets, 0);
+}
+
+/** Minutos aproximados de la sesión: cada serie con su trabajo y su descanso. */
+export function estimatedMinutes(day: RoutineDay): number {
+  const seconds = day.exercises.reduce((sum, e) => sum + e.sets * (WORK_SECONDS_PER_SET + e.restSeconds), 0);
+  return Math.round(seconds / 60);
+}

@@ -1,12 +1,13 @@
 import { useState } from 'react';
-import { Text } from 'react-native';
+import { StyleSheet, Text, View } from 'react-native';
 
 import { useRepositories } from '../../data/RepositoriesContext';
 import { dailyCalorieTarget } from '../../domain/calories';
+import { formatInt } from '../../domain/format';
 import type { ActivityLevel, Profile, Sex } from '../../domain/types';
 import { parseProfile, type ProfileErrors, type ProfileForm } from '../../domain/validation';
-import { Button, Card, Choice, Field, Loading, Muted, Screen, Title } from '../../ui/components';
-import { colors } from '../../ui/theme';
+import { Card, Choice, Field, Loading, Note, Pill, Screen, StatTile, Title } from '../../ui/components';
+import { colors, spacing, type } from '../../ui/theme';
 import { useProfile, useSaveProfile } from './hooks';
 
 const SEXES: readonly Sex[] = ['hombre', 'mujer'];
@@ -49,6 +50,7 @@ function ProfileFormCard({ initial }: { initial: Profile | null }) {
 
   return (
     <Card>
+      <Title>Tus datos</Title>
       <Field label="Nombre" value={form.name} onChangeText={update('name')} error={errors.name} />
       <Choice label="Sexo" options={SEXES} value={form.sex} onChange={update('sex')} />
       <Field label="Edad" value={form.age} onChangeText={update('age')} keyboardType="number-pad" error={errors.age} />
@@ -74,9 +76,9 @@ function ProfileFormCard({ initial }: { initial: Profile | null }) {
         error={errors.goalWeightKg}
       />
       <Choice label="Actividad" options={ACTIVITIES} value={form.activity} onChange={update('activity')} />
-      <Button label="Guardar perfil" onPress={save} disabled={saveProfile.isPending} />
+      <Pill label="Guardar perfil" onPress={save} disabled={saveProfile.isPending} />
       {saveProfile.isSuccess ? (
-        <Text accessibilityLiveRegion="polite" style={{ color: colors.success }}>
+        <Text accessibilityLiveRegion="polite" style={[type.bodyStrong, { color: colors.okText }]}>
           Perfil guardado.
         </Text>
       ) : null}
@@ -93,17 +95,19 @@ export function PerfilScreen() {
   const storage = kind === 'firebase' ? 'Tus datos se guardan en Firebase.' : 'Tus datos se guardan en este teléfono.';
 
   return (
-    <Screen>
-      <Card>
-        <Title>Tu perfil</Title>
-        <Muted>{storage}</Muted>
-        {profile.data ? (
-          <Text style={{ fontSize: 16, color: colors.text }}>
-            Meta diaria: {dailyCalorieTarget(profile.data)} kcal
-          </Text>
-        ) : null}
-      </Card>
+    <Screen title="Perfil" eyebrow={profile.data ? profile.data.name : 'Completa tus datos'}>
+      {profile.data ? (
+        <View style={styles.stats}>
+          <StatTile eyebrow="Meta diaria" value={formatInt(dailyCalorieTarget(profile.data))} label="kcal" highlighted />
+          <StatTile eyebrow="Meta" value={`${profile.data.goalWeightKg} kg`} label={`hoy ${profile.data.weightKg} kg`} />
+        </View>
+      ) : null}
+      <Note>{storage}</Note>
       <ProfileFormCard initial={profile.data ?? null} />
     </Screen>
   );
 }
+
+const styles = StyleSheet.create({
+  stats: { flexDirection: 'row', gap: spacing.s },
+});

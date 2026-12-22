@@ -7,7 +7,8 @@ Es la versión en React Native de mi app Android nativa "Plan en casa" (Kotlin y
 | Capa | Tecnología |
 |---|---|
 | App | React Native 0.88, Expo SDK 58, TypeScript |
-| Navegación | Expo Router (pestañas) |
+| Navegación | Expo Router (pestañas con dock flotante propio) |
+| Diseño | El mismo sistema de la versión Android: marfil, tinta y ámbar, Bricolage Grotesque y Karla, `react-native-svg` para los anillos |
 | Estado | TanStack Query (datos), Zustand (sesión de entrenamiento) |
 | Datos | Firebase Authentication (anónima) y Firestore, o AsyncStorage sin conexión |
 | Pruebas | Jest (`jest-expo`) y React Native Testing Library |
